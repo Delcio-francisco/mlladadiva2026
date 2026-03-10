@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>ML LA DÁDIVA Business World — O caminho para o sucesso global</title>
+<!-- Google Fonts: Lora (títulos) e Montserrat (texto) -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Lucide icons (SVG inline) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --navy: #0A1931;
+    --navy-mid: #0f2244;
+    --navy-light: #1a3560;
+    --gold: #C9A76A;
+    --gold-light: #E8C98A;
+    --gold-dim: rgba(201,167,106,0.12);
+    --rose: #F2C4C4;
+    --rose-dim: rgba(242,196,196,0.1);
+    --brown: #4B2C20;
+    --white: #FFFFFF;
+    --off-white: #F8F6F2;
+    --grey: #8a8fa8;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed; width: 8px; height: 8px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .3s, height .3s;
+  }
+  .cursor-ring {
+    position: fixed; width: 32px; height: 32px;
+    border: 1px solid rgba(201,167,106,.4);
+    border-radius: 50%; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: width .3s, height .3s;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,25,49,.98), transparent);
+    transition: background .4s;
+  }
+  nav.scrolled {
+    background: rgba(10,25,49,.98);
+    border-bottom: 1px solid rgba(201,167,106,.1);
+  }
+
+  /* Logo container com imagem e fallback */
+  .logo-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .logo-img {
+    width: 100px;
+    display: block;
+  }
+  .logo-text {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: .5px;
+  }
+  .logo-text span {
+    color: var(--gold);
+  }
+  .logo-sub {
+    font-size: 8px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 10px; color: var(--grey);
+    text-decoration: none; letter-spacing: 2px;
+    text-transform: uppercase; transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 11px 24px; border: none; cursor: none;
+    text-decoration: none; transition: background .3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  /* Imagem real no hero - avião a sobrevoar o mundo */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.7) contrast(1.1);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,25,49,.85) 30%, rgba(10,25,49,.3) 100%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: .04;
+    background-image:
+      linear-gradient(rgba(201,167,106,1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,167,106,1) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+
+  .hero-particles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .hero-particles span {
+    position: absolute; width: 2px; height: 2px;
+    border-radius: 50%; background: var(--gold); opacity: 0;
+    animation: float 6s infinite;
+  }
+  @keyframes float {
+    0%,100%{opacity:0;transform:translateY(0) scale(0)}
+    30%{opacity:.4;transform:translateY(-20px) scale(1)}
+    70%{opacity:.2;transform:translateY(-40px) scale(.5)}
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 48px; max-width: 700px;
+    padding-top: 100px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(201,167,106,.3);
+    padding: 8px 16px; margin-bottom: 32px;
+    opacity: 0; animation: fadeUp .8s .3s forwards;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1} 50%{opacity:.3}
+  }
+  .hero-badge span {
+    font-size: 9px; color: var(--gold);
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: .92; font-weight: 700;
+    letter-spacing: -.02em;
+    opacity: 0; animation: fadeUp .9s .5s forwards;
+  }
+  .hero-title em {
+    color: var(--gold); font-style: italic; display: block;
+  }
+  .hero-title .rose { color: var(--rose); }
+
+  .hero-tagline {
+    font-size: 13px; color: rgba(255,255,255,.5);
+    line-height: 1.8; margin-top: 24px;
+    font-weight: 300; max-width: 420px;
+    font-style: italic;
+    opacity: 0; animation: fadeUp .8s .7s forwards;
+  }
+
+  .hero-tagline strong { color: var(--gold); font-style: normal; font-weight: 500; }
+
+  .hero-actions {
+    display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .8s .9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 15px 32px; border: none; cursor: none;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px;
+    transition: background .3s, transform .3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid rgba(201,167,106,.35); color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 15px 32px; text-decoration: none;
+    transition: all .3s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); background: var(--gold-dim); }
+
+  .hero-stats {
+    position: absolute; bottom: 48px; left: 48px; right: 48px;
+    display: flex; gap: 48px; z-index: 2;
+    border-top: 1px solid rgba(201,167,106,.12);
+    padding-top: 24px;
+    opacity: 0; animation: fadeUp .8s 1.1s forwards;
+  }
+  .stat-num {
+    font-family: 'Lora', serif;
+    font-size: 32px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; color: var(--grey);
+    letter-spacing: 2px; text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+
+  .section-eyebrow {
+    font-size: 9px; color: var(--gold);
+    letter-spacing: 4px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: .95;
+    letter-spacing: -.01em;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+  .section-title .rose { color: var(--rose); }
+
+  /* SOBRE */
+  .sobre {
+    background: var(--navy-mid);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .sobre-visual {
+    position: relative;
+  }
+
+  /* Imagem real na secção sobre */
+  .sobre-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(201,167,106,.2);
+    position: relative;
+  }
+  .sobre-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(201,167,106,.3);
+    pointer-events: none;
+  }
+
+  .sobre-gold-line {
+    width: 50px; height: 2px;
+    background: var(--gold); margin: 24px 0;
+  }
+  .sobre-text {
+    font-size: 13px; color: rgba(255,255,255,.55);
+    line-height: 2; font-weight: 300;
+  }
+  .sobre-text strong { color: var(--white); font-weight: 500; }
+
+  .sobre-areas {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;
+  }
+  .area-tag {
+    border: 1px solid rgba(201,167,106,.2);
+    padding: 6px 14px; font-size: 9px;
+    color: var(--gold); letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* SERVIÇOS */
+  .servicos { background: var(--navy); }
+
+  .servicos-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: end; margin-bottom: 64px;
+  }
+
+  .servicos-intro {
+    font-size: 13px; color: rgba(255,255,255,.5);
+    line-height: 2; font-weight: 300;
+  }
+
+  .servicos-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .servico-card {
+    background: var(--navy-mid);
+    padding: 48px 40px;
+    border-bottom: 3px solid transparent;
+    transition: border-color .4s, background .4s;
+    position: relative; overflow: hidden;
+  }
+
+  .servico-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity .4s;
+  }
+
+  .servico-card:hover { border-color: var(--gold); background: var(--navy-light); }
+  .servico-card:hover::before { opacity: 1; }
+
+  .servico-icon {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(201,167,106,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 28px;
+    transition: border-color .4s;
+  }
+  .servico-card:hover .servico-icon { border-color: var(--gold); }
+
+  .servico-num {
+    position: absolute; top: 24px; right: 28px;
+    font-family: 'Lora', serif;
+    font-size: 64px; font-weight: 700;
+    color: rgba(201,167,106,.05); line-height: 1;
+  }
+
+  .servico-title {
+    font-family: 'Lora', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 12px; line-height: 1.1;
+  }
+
+  .servico-para {
+    font-size: 10px; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .servico-desc {
+    font-size: 12px; color: rgba(255,255,255,.45);
+    line-height: 1.9; font-weight: 300;
+  }
+
+  .servico-list {
+    list-style: none; margin-top: 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .servico-list li {
+    font-size: 11px; color: rgba(255,255,255,.4);
+    display: flex; align-items: center; gap: 10px;
+    line-height: 1.5;
+  }
+  .servico-list li::before {
+    content: ''; width: 4px; height: 4px;
+    border-radius: 50%; background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .servico-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px; font-size: 10px; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: gap .3s;
+  }
+  .servico-cta:hover { gap: 14px; }
+
+  /* DIFERENCIAIS */
+  .diferenciais {
+    background: var(--navy-mid);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .dif-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+
+  .dif-item {
+    background: var(--navy); padding: 32px 28px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s;
+  }
+  .dif-item:hover { border-color: var(--gold); }
+
+  .dif-icon { font-size: 24px; margin-bottom: 14px; }
+  .dif-title {
+    font-family: 'Lora', serif;
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .dif-desc {
+    font-size: 11px; color: rgba(255,255,255,.4);
+    line-height: 1.7;
+  }
+
+  .mvv-list {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+
+  .mvv-item {
+    padding: 24px 28px;
+    border-left: 2px solid var(--gold);
+    background: rgba(201,167,106,.04);
+  }
+
+  .mvv-label {
+    font-size: 9px; color: var(--gold);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .mvv-text {
+    font-size: 12px; color: rgba(255,255,255,.55);
+    line-height: 1.8; font-weight: 300;
+  }
+  .mvv-text strong { color: var(--white); font-weight: 500; }
+
+  /* TESTEMUNHOS */
+  .testemunhos { background: var(--navy); }
+
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; margin-top: 56px;
+  }
+
+  .test-card {
+    background: var(--navy-mid); padding: 36px 32px;
+    border-bottom: 2px solid transparent;
+    transition: border-color .3s;
+  }
+  .test-card:hover { border-color: var(--gold); }
+
+  .test-stars { color: var(--gold); font-size: 12px; margin-bottom: 20px; }
+  .test-text {
+    font-size: 13px; color: rgba(255,255,255,.55);
+    line-height: 1.9; font-weight: 300; font-style: italic;
+    margin-bottom: 24px;
+  }
+  .test-author { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; }
+  .test-role { font-size: 10px; color: var(--grey); margin-top: 4px; }
+
+  /* CTA FINAL */
+  .cta-section {
+    background:
+      radial-gradient(ellipse 500px 400px at 50% 50%, rgba(201,167,106,.07) 0%, transparent 65%),
+      var(--navy-mid);
+    text-align: center; padding: 120px 48px;
+  }
+
+  .cta-content { max-width: 580px; margin: 0 auto; }
+
+  .cta-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 700; line-height: .92;
+    letter-spacing: -.02em; margin-bottom: 20px;
+  }
+  .cta-title em { color: var(--gold); font-style: italic; display: block; }
+
+  .cta-sub {
+    font-size: 13px; color: rgba(255,255,255,.45);
+    line-height: 1.9; margin-bottom: 48px; font-weight: 300;
+  }
+
+  .cta-actions {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-whatsapp {
+    background: #25D366; color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 18px 40px; border: none; cursor: none;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px;
+    transition: background .3s, transform .3s;
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.3)}
+    50%{box-shadow:0 0 0 16px rgba(37,211,102,0)}
+  }
+  .btn-whatsapp:hover { background: #20bd5a; transform: translateY(-3px); }
+
+  .cta-note {
+    font-size: 9px; color: rgba(255,255,255,.25);
+    letter-spacing: 2px; margin-top: 24px;
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,167,106,.08);
+    padding: 48px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer-brand .logo-container {
+    margin-bottom: 8px;
+  }
+  .footer-tagline {
+    font-size: 11px; color: rgba(255,255,255,.35);
+    line-height: 1.8; font-style: italic; max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-size: 9px; color: var(--gold);
+    letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 11px; color: rgba(255,255,255,.35);
+    text-decoration: none; transition: color .3s;
+    letter-spacing: .5px;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .contact-item {
+    font-size: 11px; color: rgba(255,255,255,.35);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+  }
+  .contact-item i { color: var(--gold); flex-shrink: 0; }
+
+  .footer-bottom {
+    grid-column: 1/-1;
+    border-top: 1px solid rgba(255,255,255,.05);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 10px; color: rgba(255,255,255,.2);
+    letter-spacing: 1px;
+  }
+  .footer-da {
+    font-size: 9px; color: rgba(201,167,106,.3);
+    letter-spacing: 2px;
+  }
+  .footer-da a { color: var(--gold); text-decoration: none; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    .hero-content { padding: 0 20px; padding-top: 100px; }
+    .hero-stats { left: 20px; right: 20px; gap: 20px; flex-wrap: wrap; }
+    .sobre { grid-template-columns: 1fr; gap: 40px; }
+    .servicos-header { grid-template-columns: 1fr; gap: 24px; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .diferenciais { grid-template-columns: 1fr; gap: 40px; }
+    .dif-grid { grid-template-columns: 1fr; }
+    .test-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo-container">
+    <img src="img/logo.png" alt="ML LA DÁDIVA" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+   
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/244932489902?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20vossos%20serviços." class="nav-cta" target="_blank">Falar Connosco</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Luanda · Kinshasa · Mundo</span>
+    </div>
+    <h1 class="hero-title">
+      O ponto de encontro<br>
+      entre sonhos e
+      <em>oportunidades.</em>
+    </h1>
+    <p class="hero-tagline">
+      Consultoria, formação, mobilidade e eventos.<br>
+      <strong>O caminho para o sucesso global</strong> — estruturado, seguro e sustentável.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/244932489902?text=Olá%2C%20quero%20saber%20mais%20sobre%20os%20serviços%20da%20ML%20LA%20DÁDIVA." class="btn-primary" target="_blank">
+        <i data-lucide="message-circle" style="width:16px; height:16px;"></i> Falar no WhatsApp
+      </a>
+      <a href="#servicos" class="btn-secondary">Ver Serviços</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Países de Actuação</div>
+    </div>
+    <div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">Áreas de Serviço</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Foco em Resultados</div>
+    </div>
+    <div>
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Visão de Expansão</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre reveal" id="sobre">
+  <div class="sobre-visual reveal">
+    <div class="sobre-img"></div>
+  </div>
+  <div class="reveal">
+    <p class="section-eyebrow">· Quem Somos ·</p>
+    <h2 class="section-title">
+      Mais que uma empresa.<br>
+      <em>Um caminho.</em>
+    </h2>
+    <div class="sobre-gold-line"></div>
+    <p class="sobre-text">
+      A <strong>ML LA DÁDIVA Business World</strong> é o ponto de encontro entre sonhos e oportunidades.<br><br>
+      Especializados em soluções empresariais, mobilidade internacional, formação profissional e organização de eventos — apoiamos empreendedores, investidores e pessoas a alcançarem os seus objectivos de forma <strong>estruturada, segura e sustentável.</strong><br><br>
+      De Luanda para o mundo.
+    </p>
+    <div class="sobre-areas">
+      <div class="area-tag">Angola</div>
+      <div class="area-tag">RD Congo</div>
+      <div class="area-tag">Expansão Global</div>
+      <div class="area-tag">Diáspora Africana</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="servicos-header reveal">
+    <div>
+      <p class="section-eyebrow">· O Que Fazemos ·</p>
+      <h2 class="section-title">
+        Soluções para quem<br>
+        <em>sonha grande.</em>
+      </h2>
+    </div>
+    <p class="servicos-intro">
+      O teu negócio pode crescer — com o plano certo.<br>
+      Trazemos a estrutura que transforma a tua ideia numa empresa que cresce.
+    </p>
+  </div>
+  <div class="servicos-grid reveal">
+
+    <!-- Consultoria Empresarial -->
+    <div class="servico-card">
+      <div class="servico-num">01</div>
+      <div class="servico-icon"><i data-lucide="building-2" style="width:24px; height:24px;"></i></div>
+      <div class="servico-para">· Para empreendedores e investidores ·</div>
+      <h3 class="servico-title">Consultoria<br>Empresarial</h3>
+      <p class="servico-desc">Transformamos ideias em empresas que crescem com método, transparência e visão de futuro.</p>
+      <ul class="servico-list">
+        <li>Criação e organização de empresas</li>
+        <li>Planos de negócios e estratégias de crescimento</li>
+        <li>Organização administrativa e financeira</li>
+        <li>Aconselhamento estratégico</li>
+        <li>Apoio à formalização legal</li>
+      </ul>
+      <a href="https://wa.me/244932489902?text=Olá%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Consultoria%20Empresarial%20da%20ML%20LA%20DÁDIVA." class="servico-cta" target="_blank">
+        Saber mais <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+      </a>
+    </div>
+
+    <!-- Mobilidade Global -->
+    <div class="servico-card">
+      <div class="servico-num">02</div>
+      <div class="servico-icon"><i data-lucide="plane" style="width:24px; height:24px;"></i></div>
+      <div class="servico-para">· Para quem quer ir além das fronteiras ·</div>
+      <h3 class="servico-title">Mobilidade<br>Global</h3>
+      <p class="servico-desc">Viajar é fácil. Chegar preparado é outra conversa. Orientamos cada passo do teu processo.</p>
+      <ul class="servico-list">
+        <li>Consultoria para vistos — estudo, turismo, negócios</li>
+        <li>Orientação migratória internacional</li>
+        <li>Apoio para viagens e documentação</li>
+        <li>Acompanhamento durante todo o processo</li>
+      </ul>
+      <a href="https://wa.me/244932489902?text=Olá%2C%20tenho%20interesse%20em%20Mobilidade%20Global%20e%20vistos.%20Podem%20ajudar%3F" class="servico-cta" target="_blank">
+        Saber mais <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+      </a>
+    </div>
+
+    <!-- Formação Profissional -->
+    <div class="servico-card">
+      <div class="servico-num">03</div>
+      <div class="servico-icon"><i data-lucide="graduation-cap" style="width:24px; height:24px;"></i></div>
+      <div class="servico-para">· Para jovens, mulheres e empreendedores ·</div>
+      <h3 class="servico-title">Formação<br>Profissional</h3>
+      <p class="servico-desc">O mercado não espera. Quem tem certificado é chamado primeiro. Formamos profissionais que o mercado procura.</p>
+      <ul class="servico-list">
+        <li>Inglês · Francês · Informática</li>
+        <li>Programação Web</li>
+        <li>Empreendedorismo e gestão</li>
+        <li>Educação financeira</li>
+        <li>Certificação INEFOP</li>
+      </ul>
+      <a href="https://wa.me/244932489902?text=Olá%2C%20quero%20informações%20sobre%20os%20cursos%20de%20Formação%20Profissional%20e%20certificação%20INEFOP." class="servico-cta" target="_blank">
+        Inscrever-me <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+      </a>
+    </div>
+
+    <!-- Eventos & Wedding -->
+    <div class="servico-card">
+      <div class="servico-num">04</div>
+      <div class="servico-icon"><i data-lucide="heart" style="width:24px; height:24px;"></i></div>
+      <div class="servico-para">· Para eventos que ficam na memória ·</div>
+      <h3 class="servico-title">Eventos &<br>Wedding</h3>
+      <p class="servico-desc">Os momentos mais importantes da tua vida merecem ser vividos — não geridos. Tratamos de tudo.</p>
+      <ul class="servico-list">
+        <li>Planeamento e organização de casamentos</li>
+        <li>Eventos corporativos e institucionais</li>
+        <li>Coordenação logística</li>
+        <li>Gestão completa do evento</li>
+      </ul>
+      <a href="https://wa.me/244932489902?text=Olá%2C%20preciso%20de%20ajuda%20para%20organizar%20um%20evento.%20Podem%20dar%20mais%20detalhes%3F" class="servico-cta" target="_blank">
+        Saber mais <i data-lucide="arrow-right" style="width:14px; height:14px;"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais" id="diferenciais">
+  <div class="reveal">
+    <p class="section-eyebrow">· Porquê Nós ·</p>
+    <h2 class="section-title">
+      Estrutura que<br>
+      <em>transforma.</em>
+    </h2>
+    <div class="sobre-gold-line"></div>
+    <div class="mvv-list">
+      <div class="mvv-item">
+        <div class="mvv-label">Missão</div>
+        <p class="mvv-text">Oferecer soluções inovadoras e de qualidade, <strong>transformando negócios, carreiras e vidas</strong> com profissionalismo e responsabilidade.</p>
+      </div>
+      <div class="mvv-item">
+        <div class="mvv-label">Visão</div>
+        <p class="mvv-text">Ser referência em consultoria empresarial, mobilidade e formação <strong>na África e no mundo.</strong></p>
+      </div>
+      <div class="mvv-item">
+        <div class="mvv-label">Valores</div>
+        <p class="mvv-text"><strong>Ética · Compromisso · Inovação · Foco no cliente · Responsabilidade social.</strong></p>
+      </div>
+    </div>
+  </div>
+  <div class="dif-grid reveal">
+    <div class="dif-item">
+      <div class="dif-icon"><i data-lucide="target" style="width:24px; height:24px;"></i></div>
+      <div class="dif-title">Atendimento Personalizado</div>
+      <p class="dif-desc">Cada cliente é único. Cada solução é desenhada à medida.</p>
+    </div>
+    <div class="dif-item">
+      <div class="dif-icon"><i data-lucide="globe" style="width:24px; height:24px;"></i></div>
+      <div class="dif-title">Experiência Internacional</div>
+      <p class="dif-desc">Actuamos em vários países e sectores com visão global.</p>
+    </div>
+    <div class="dif-item">
+      <div class="dif-icon"><i data-lucide="trending-up" style="width:24px; height:24px;"></i></div>
+      <div class="dif-title">Foco em Resultados</div>
+      <p class="dif-desc">Resultados sustentáveis e crescimento contínuo — sempre.</p>
+    </div>
+    <div class="dif-item">
+      <div class="dif-icon"><i data-lucide="handshake" style="width:24px; height:24px;"></i></div>
+      <div class="dif-title">Parceria Real</div>
+      <p class="dif-desc">Não somos fornecedores. Somos o teu parceiro de crescimento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section class="testemunhos reveal" id="testemunhos">
+  <p class="section-eyebrow">· O Que Dizem ·</p>
+  <h2 class="section-title">Clientes que <em>cresceram.</em></h2>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"A ML LA DÁDIVA ajudou-me a estruturar o meu negócio do zero. Hoje tenho uma empresa formal, com plano e resultados reais. Foi a melhor decisão que tomei."</p>
+      <div class="test-author">Ana Lúcia Ferreira</div>
+      <div class="test-role">Empreendedora · Luanda</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Consegui o meu visto de estudante com o apoio da equipa. Foram profissionais, rápidos e acompanharam-me em cada passo. Recomendo a todos."</p>
+      <div class="test-author">Carlos Domingos</div>
+      <div class="test-role">Estudante · Kinshasa</div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Fiz o curso de inglês e mudou a minha vida profissional. Fui chamado para uma entrevista que antes nem conseguia ter. O certificado INEFOP fez toda a diferença."</p>
+      <div class="test-author">Miguel Santos</div>
+      <div class="test-role">Profissional · Luanda</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contacto">
+  <div class="cta-content reveal">
+    <p class="section-eyebrow">· Próximo Passo ·</p>
+    <h2 class="cta-title">
+      O teu sucesso
+      <em>começa hoje.</em>
+    </h2>
+    <p class="cta-sub">
+      O teu negócio pode crescer — com o plano certo.<br>
+      Fala connosco e transforma o teu sonho em estrutura.
+    </p>
+    <div class="cta-actions">
+      <a href="https://wa.me/244932489902?text=Olá%20ML%20LA%20DÁDIVA%2C%20vim%20pelo%20site%20e%20quero%20saber%20como%20podem%20ajudar-me." class="btn-whatsapp" target="_blank">
+        <i data-lucide="message-circle" style="width:18px; height:18px;"></i> Falar no WhatsApp Agora
+      </a>
+    </div>
+    <p class="cta-note">· Respondemos em menos de 24 horas · Zango I, Luanda ·</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-container">
+      <img src="img/logo.png" alt="ML LA DÁDIVA" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <div class="logo-text" style="display:none">ML LA <span>DÁDIVA</span></div>
+    </div>
+    <span class="footer-logo-sub">Business World</span>
+    <p class="footer-tagline">"O ponto de encontro entre sonhos e oportunidades."</p>
+  </div>
+  <div>
+    <div class="footer-col-title">Serviços</div>
+    <ul class="footer-links">
+      <li><a href="#servicos">Consultoria Empresarial</a></li>
+      <li><a href="#servicos">Mobilidade Global</a></li>
+      <li><a href="#servicos">Formação Profissional</a></li>
+      <li><a href="#servicos">Eventos & Wedding</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Empresa</div>
+    <ul class="footer-links">
+      <li><a href="#sobre">Quem Somos</a></li>
+      <li><a href="#diferenciais">Missão & Visão</a></li>
+      <li><a href="#testemunhos">Testemunhos</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Contacto</div>
+    <div class="footer-contact">
+      <div class="contact-item">
+        <i data-lucide="map-pin" style="width:14px; height:14px;"></i>
+        <span>Zango I, Icolo e Bengo, Luanda</span>
+      </div>
+      <div class="contact-item">
+        <i data-lucide="phone" style="width:14px; height:14px;"></i>
+        <span>+244 932 489 902</span>
+      </div>
+      <div class="contact-item">
+        <i data-lucide="instagram" style="width:14px; height:14px;"></i>
+        <span>@ml.ladadiva</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 ML LA DÁDIVA Business World — Todos os direitos reservados.</p>
+    <p class="footer-da">Landing page por <a href="https://instagram.com/delcioantonio" target="_blank">@delcioantonio</a></p>
+  </div>
+</footer>
+
+<script>
+  // Inicializar Lucide icons
+  lucide.createIcons();
+
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  });
+  function animRing(){
+    rx+=(mx-rx)*.1; ry+=(my-ry)*.1;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='48px';ring.style.height='48px';});
+    el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='32px';ring.style.height='32px';});
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+  });
+
+  // Particles
+  const pc=document.getElementById('particles');
+  for(let i=0;i<30;i++){
+    const s=document.createElement('span');
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*8)+'s';
+    s.style.animationDuration=(4+Math.random()*6)+'s';
+    pc.appendChild(s);
+  }
+
+  // Reveal
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+    });
+  },{threshold:.1});
+  reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
